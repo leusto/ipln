@@ -1670,7 +1670,7 @@ INIT.map = () => {
 };
 INIT.search = () => {
   const m = model({...BASIC, stem:true}, 8);
-  const hi = (i, qs) => DOCS[i].text.split(/(\s+)/).map(w => { if (!w.trim()) return esc(w); const t = toks(w)[0]; return t && qs.has(t) ? `<mark>${esc(w)}</mark>` : esc(w); }).join('');
+  const hi = (i, qs) => DOCS[i].text.split(/(\s+)/).map(w => { if (!w.trim()) return esc(w); const t = toks(w, m.o)[0]; return t && qs.has(t) ? `<mark>${esc(w)}</mark>` : esc(w); }).join('');
   const col = (Sx, qs) => { const top = [...Sx.keys()].filter(i => Sx[i] > 0.05).sort((a,b) => Sx[b] - Sx[a]).slice(0, 3); if (!top.length) return `<p class="small mute">${T.nadaAcima}</p>`; return top.map(i => `<div class="it"><span>${dotH(DOCS[i].label)} D${i+1}</span><span class="cl3">${hi(i, qs)}</span><span class="sc">${fmt(Math.max(0, Sx[i]))}</span></div>`).join(''); };
   const run = () => {
     const q = qv(m, $('#seQ').value); const qs = new Set(q.t);
